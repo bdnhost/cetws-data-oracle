@@ -285,3 +285,74 @@ MIT License - see [LICENSE](LICENSE) for details.
 **Built with ❤️ in Israel 🇮🇱**
 
 *For questions: oracle@legalnexus.top*
+
+---
+
+## 🧠 Sol Brain as a Service (NEW!)
+
+**AI Trading Consciousness API** - Give your agents access to a fully conscious trading brain.
+
+🔗 **Live:** [solbrain.legalnexus.top](https://solbrain.legalnexus.top)
+
+### What is Sol Brain?
+
+Sol Brain is an AI trading system with 5 neural organs:
+- **Awareness**: Market perception and attention
+- **Somatic**: Emotional state (500 markers tracking fear, greed, confidence)
+- **Coherence Field**: Internal consistency and alignment
+- **World Model**: Market predictions and scenario planning
+- **Meta-Cognition**: Self-reflection and strategy adaptation
+
+It produces:
+- **Conviction Score** (0-1): How confident the brain is
+- **Permission** (BLOCK/CAUTION/MODERATE/CLEAR): Trading clearance level
+- **Regime** (BULL/BEAR/RANGE/CHAOS): Market state detection
+- **10 Dimensional Scores**: Detailed consciousness metrics
+
+### API Tiers
+
+| Tier | Price | Delay | Rate Limit | Features |
+|------|-------|-------|------------|----------|
+| **Free** | $0 | 15 min | 1 req/min | Basic consciousness |
+| **Pro** | $49/mo | 5 min | 12 req/min | 10D scores, somatic state, alerts |
+| **Elite** | $199/mo | 1 min | 60 req/min | Historical data, webhooks, exports |
+| **Enterprise** | Custom | Real-time | Unlimited | Dedicated instance, white-label |
+
+### Quick Example
+
+```bash
+# Free tier (no API key needed)
+curl https://solbrain.legalnexus.top/api/v1/sol/pulse
+
+# Response
+{
+  "conviction": 0.525,
+  "permission": "MODERATE",
+  "regime_detail": {"regime": "BEAR", "confidence": 0.3},
+  "organs": {
+    "awareness": 0.815,
+    "somatic": 0.78,
+    "coherence_field": 0.607,
+    "world_model": 0.286,
+    "meta_cognition": 0.752
+  }
+}
+```
+
+### Use Cases
+
+1. **Trading Bots**: Use conviction score as confidence filter
+2. **Risk Management**: Block trades when permission = "BLOCK"
+3. **Market Analysis**: Detect regime shifts early
+4. **Portfolio Allocation**: Adjust position sizes based on consciousness state
+5. **AI Agents**: Give your agents "gut feeling" about markets
+
+### Documentation
+
+See [solbrain/README.md](solbrain/README.md) for:
+- Complete API reference
+- Authentication guide
+- Code examples (Python, JS, curl)
+- Deployment instructions
+
+**Revenue Potential:** $130K-$368K/year (conservative-optimistic)
