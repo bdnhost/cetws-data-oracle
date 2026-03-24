@@ -353,7 +353,7 @@ This is the UVP (Unique Value Proposition) that makes us Infrastructure, not jus
 2. 💰 **First paying customer** ($149/month)
 3. 🔧 **Fix legal endpoint** (5 minutes)
 4. 📝 **Submit BOLT Marketplace** listing
-5. 🌐 **Set up domain** (api.cetws.bot)
+5. 🌐 **Set up domain** (api.legalnexus.top)
 
 ### Medium-term (Week 2-3)
 1. 🔌 **Connect real data.gov.il** API
@@ -467,7 +467,7 @@ It proved:
 - [ ] First paying customer ($149/month)
 - [ ] 100 free tier signups
 - [ ] Real data.gov.il integration
-- [ ] Domain configured (api.cetws.bot)
+- [ ] Domain configured (api.legalnexus.top)
 - [ ] Wallet funded (0.2 SOL)
 
 **Target: March 31, 2026 (7 days)**

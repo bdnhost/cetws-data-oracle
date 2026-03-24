@@ -58,7 +58,7 @@
 
 **Access:**
 - Local test: `http://localhost:8445/index.html`
-- Need domain: `api.cetws.bot` → point to server IP
+- Need domain: `api.legalnexus.top` → point to server IP
 
 ### 2. BOLT Marketplace Registration
 - **File:** [bolt_marketplace_registration.json](C:\Users\User\Desktop\neural-hub\cetws-defi\bolt_marketplace_registration.json)
@@ -90,7 +90,7 @@
 **Highlights:**
 - Tweet 1: "🇮🇱 LAUNCHING TODAY: First AI-Accessible Israeli Government Data Oracle"
 - Tweet 7: Real use cases (HR platforms, PropTech, LegalTech, Trading)
-- Tweet 12: "Try it now: api.cetws.bot"
+- Tweet 12: "Try it now: api.legalnexus.top"
 
 ### 4. Cold Email Templates
 - **File:** [COLD_EMAIL_TEMPLATES.md](C:\Users\User\Desktop\neural-hub\cetws-defi\COLD_EMAIL_TEMPLATES.md)
@@ -263,11 +263,11 @@
 - Landing page: `https://oracle.legalnexus.top`
 
 **Needed:**
-- API: `https://api.cetws.bot`
-- Landing page: `https://cetws.bot` or `https://api.cetws.bot`
+- API: `https://api.legalnexus.top`
+- Landing page: `https://legalnexus.top` or `https://api.legalnexus.top`
 
 **Steps:**
-1. Register domain: `cetws.bot` (~$15/year)
+1. Register domain: `legalnexus.top` (~$15/year)
 2. Point DNS to server IP
 3. Set up Nginx reverse proxy (ports 8444, 8445 → domain)
 4. Add SSL certificate (Let's Encrypt)
@@ -461,7 +461,7 @@ Perfect data is the enemy of shipped products. Let's launch, learn, iterate.
 
 ### Priority 2 (This Week)
 1. Demo to SalaryLens (internal customer)
-2. Set up domain (cetws.bot)
+2. Set up domain (legalnexus.top)
 3. Fund wallet (0.2 SOL)
 4. First paying customer
 

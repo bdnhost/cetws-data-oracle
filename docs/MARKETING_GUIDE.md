@@ -223,8 +223,8 @@ Pitch:
 
 ### 1. **Powered By Badge**
 ```html
-<a href="https://api.cetws.bot">
-  <img src="https://api.cetws.bot/badge.svg"
+<a href="https://api.legalnexus.top">
+  <img src="https://api.legalnexus.top/badge.svg"
        alt="Powered by CETWS Data Oracle" />
 </a>
 ```
