@@ -1,0 +1,127 @@
+# CETWS Data Oracle - Git Ignore
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+
+# Wallet & Keys
+wallet.json
+seed_phrase.txt
+private_keys/
+.ows/
+
+# API Keys
+*_api_key*
+*_secret*
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+*.jsonl
+audit.jsonl
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Redis
+dump.rdb
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Documentation builds
+docs/_build/
+site/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Nginx
+*.pid
+*.sock
+
+# SSL Certificates (keep examples only)
+*.crt
+*.key
+!example.crt
+!example.key
+
+# Backup files
+*.backup
+*.bak
+*.old
+
+# Production configs (keep templates only)
+*_production.json
+!*_production.json.example
+
+# Local development
+local/
+scratch/
+test_data/
+
+# Third-party
+node_modules/
+vendor/
+
+# Sensitive data
+user_data/
+transactions/
+wallet_state.json
+ban_state.json
+watchdog_state.json

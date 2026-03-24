@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CETWS Data Oracle - Israeli Government Data for AI Agents</title>
+    <meta name="description" content="The first AI-accessible oracle for Israeli government data. Get instant insights on salaries, real estate, legal precedents, and economic indicators.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 50px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Services Section */
+        .services {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .service-card .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #764ba2;
+            margin: 15px 0;
+        }
+
+        .service-card .price-unit {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .service-card .use-cases {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .service-card .use-cases li {
+            font-size: 0.9rem;
+            color: #777;
+            margin-left: 20px;
+            margin-bottom: 5px;
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .pricing-card.featured {
+            border-color: #667eea;
+            border-width: 3px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .pricing-card .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #764ba2;
+            margin: 20px 0;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .pricing-card li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* API Example */
+        .api-example {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 80px 20px;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            border-radius: 10px;
+            padding: 30px;
+            overflow-x: auto;
+            margin-top: 30px;
+        }
+
+        .code-block pre {
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .code-comment {
+            color: #6a9955;
+        }
+
+        .code-string {
+            color: #ce9178;
+        }
+
+        .code-keyword {
+            color: #569cd6;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d2d2d;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🇮🇱 CETWS Data Oracle</h1>
+            <div class="tagline">Israeli Government Data Intelligence for AI Agents</div>
+            <div class="description">
+                The first and only AI-accessible oracle for Israeli government data.
+                Get instant, verified insights on salaries, real estate, legal precedents,
+                and economic indicators - all backed by official sources and cryptographically signed.
+            </div>
+            <div class="cta-buttons">
+                <a href="#services" class="btn btn-primary">Explore Services</a>
+                <a href="#api" class="btn btn-secondary">View API Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>Salary Intelligence</h3>
+                    <div class="price">$0.25<span class="price-unit">/query</span></div>
+                    <p>Comprehensive salary data from Israeli government sources. Get average, median, and range by job title, sector, and region.</p>
+                    <div class="use-cases">
+                        <strong>Use Cases:</strong>
+                        <ul>
+                            <li>HR salary benchmarking</li>
+                            <li>Job offer negotiations</li>
+                            <li>Recruitment platforms</li>
+                            <li>Career planning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Real Estate Analytics</h3>
+                    <div class="price">$0.15<span class="price-unit">/query</span></div>
+                    <p>Property transaction data and market trends from the Israeli Land Registry. Actual sale prices and neighborhood analytics.</p>
+                    <div class="use-cases">
+                        <strong>Use Cases:</strong>
+                        <ul>
+                            <li>Property valuation</li>
+                            <li>Investment analysis</li>
+                            <li>Market research</li>
+                            <li>Mortgage calculators</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚖️</div>
+                    <h3>Legal Precedents</h3>
+                    <div class="price">$0.20<span class="price-unit">/query</span></div>
+                    <p>Court decisions and legal precedents from the Israeli court system. AI-powered search with blockchain verification.</p>
+                    <div class="use-cases">
+                        <strong>Use Cases:</strong>
+                        <ul>
+                            <li>Legal research</li>
+                            <li>Case preparation</li>
+                            <li>Contract analysis</li>
+                            <li>Compliance checking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Economic Indicators</h3>
+                    <div class="price">$0.12<span class="price-unit">/query</span></div>
+                    <p>Real-time economic data from the Central Bureau of Statistics. Inflation, employment, GDP, and sector metrics.</p>
+                    <div class="use-cases">
+                        <strong>Use Cases:</strong>
+                        <ul>
+                            <li>Trading algorithms</li>
+                            <li>Economic forecasting</li>
+                            <li>Budget planning</li>
+                            <li>Risk assessment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why CETWS Data Oracle?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🇮🇱</div>
+                    <h3>Israeli Market Expertise</h3>
+                    <p>Only source for Israeli government data accessible to AI agents</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Blockchain Verified</h3>
+                    <p>Every insight cryptographically signed for authenticity</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Sub-second response time for all queries</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📚</div>
+                    <h3>200,000+ Datasets</h3>
+                    <p>Comprehensive coverage of Israeli government data</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Pay-Per-Use</h3>
+                    <p>No subscriptions, only pay for what you use</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Built for Agents</h3>
+                    <p>Designed for Agent-to-Agent commerce</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Pricing Plans</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Developer</h3>
+                    <div class="price">$0<span class="price-unit">/month</span></div>
+                    <ul>
+                        <li>100 queries/month</li>
+                        <li>All endpoints</li>
+                        <li>Community support</li>
+                        <li>Display "Powered by CETWS" badge</li>
+                    </ul>
+                    <a href="#api" class="btn btn-secondary">Get Started</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3>Professional</h3>
+                    <div class="price">$149<span class="price-unit">/month</span></div>
+                    <ul>
+                        <li>1,000 queries/month</li>
+                        <li>All endpoints</li>
+                        <li>Priority support</li>
+                        <li>No branding required</li>
+                        <li>99.9% SLA</li>
+                    </ul>
+                    <a href="mailto:oracle@cetws.bot" class="btn btn-primary">Contact Sales</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <ul>
+                        <li>Unlimited queries</li>
+                        <li>White-label API</li>
+                        <li>Custom datasets</li>
+                        <li>Dedicated account manager</li>
+                        <li>On-premise option</li>
+                        <li>24/7 support</li>
+                    </ul>
+                    <a href="mailto:oracle@cetws.bot?subject=Enterprise%20Inquiry" class="btn btn-secondary">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Example Section -->
+    <section class="api-example" id="api">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Simple API Integration</h2>
+            <div class="code-block">
+                <pre><code><span class="code-comment"># Get salary intelligence in 3 lines</span>
+
+<span class="code-keyword">import</span> requests
+
+response = requests.post(
+    <span class="code-string">"https://api.cetws.bot/api/v1/insight/salary"</span>,
+    json={<span class="code-string">"job_title"</span>: <span class="code-string">"Software Engineer"</span>},
+    headers={<span class="code-string">"X-Payment-Signature"</span>: your_payment_sig}
+)
+
+data = response.json()
+<span class="code-keyword">print</span>(f<span class="code-string">"Average: {data['insight']}"</span>)
+
+<span class="code-comment"># Output:</span>
+<span class="code-comment"># Average: ₪18,500/month</span>
+<span class="code-comment"># Median: ₪17,200/month</span>
+<span class="code-comment"># Range: ₪8,000-35,000/month</span>
+</code></pre>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://github.com/cetws/data-oracle" class="btn btn-primary" style="margin: 10px;">View Documentation</a>
+                <a href="https://api.cetws.bot/api/v1/catalog" class="btn btn-secondary" style="margin: 10px;">Explore API</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3 style="margin-bottom: 20px;">CETWS Data Oracle</h3>
+            <p>Israeli Government Data Intelligence for the Agent Economy</p>
+            <p style="margin-top: 20px;">
+                <a href="https://api.cetws.bot">API</a> |
+                <a href="https://github.com/cetws">GitHub</a> |
+                <a href="https://twitter.com/cetws_oracle">Twitter</a> |
+                <a href="mailto:oracle@cetws.bot">Contact</a>
+            </p>
+            <p style="margin-top: 30px; opacity: 0.7;">
+                🚀 Launched March 2026 | Built with ❤️ by CETWS Team
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.6;">
+                Data sources: data.gov.il | Ministry of Finance | Land Registry | Court System | CBS
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

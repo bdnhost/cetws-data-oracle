@@ -1,0 +1,24 @@
+[Unit]
+Description=CETWS Wallet Manager - Auto-Withdrawal & DeFi
+After=network.target redis-server.service
+Wants=cetws-trader-brain.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/neural-trade
+EnvironmentFile=/opt/neural-trade/.env.wallet
+
+# Run every hour (3600 seconds)
+ExecStart=/bin/bash -c 'while true; do /usr/bin/python3 /opt/neural-trade/wallet_manager.py; sleep 3600; done'
+
+# Restart on failure
+Restart=on-failure
+RestartSec=60
+
+# Logging
+StandardOutput=append:/opt/neural-trade/logs/wallet_manager.log
+StandardError=append:/opt/neural-trade/logs/wallet_manager.log
+
+[Install]
+WantedBy=multi-user.target

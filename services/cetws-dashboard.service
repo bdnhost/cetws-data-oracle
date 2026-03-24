@@ -1,0 +1,26 @@
+[Unit]
+Description=CETWS Neural Command Center Dashboard
+After=network.target cetws-data-oracle.service
+Wants=cetws-data-oracle.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/neural-trade
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+Environment="API_BASE=http://localhost:8444"
+ExecStart=/usr/bin/python3 -m streamlit run /opt/neural-trade/neural_command_center.py --server.port 8446 --server.address 0.0.0.0 --server.headless true
+Restart=always
+RestartSec=10
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cetws-dashboard
+
+[Install]
+WantedBy=multi-user.target

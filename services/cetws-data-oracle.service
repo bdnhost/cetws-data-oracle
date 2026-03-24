@@ -1,0 +1,24 @@
+[Unit]
+Description=CETWS Data Oracle API Server
+After=network.target redis.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/neural-trade
+Environment="PYTHONUNBUFFERED=1"
+EnvironmentFile=/opt/neural-trade/.env.wallet
+ExecStart=/usr/bin/python3 /opt/neural-trade/agent_api_server.py
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=append:/opt/neural-trade/logs/data_oracle.log
+StandardError=append:/opt/neural-trade/logs/data_oracle_error.log
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

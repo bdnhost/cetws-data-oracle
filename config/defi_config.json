@@ -1,0 +1,152 @@
+{
+  "comment": "CETWS DeFi Manager - Risk Parameters and Configuration",
+  "version": "1.0.0",
+  "last_updated": "2026-03-24",
+
+  "risk_limits": {
+    "max_single_protocol_usd": 50.0,
+    "max_total_defi_usd": 100.0,
+    "min_deployment_usd": 5.0,
+    "min_protocol_tvl_usd": 100000000,
+    "min_protocol_age_days": 180,
+    "max_apy_threshold": 50.0,
+    "rebalance_threshold_pct": 0.10
+  },
+
+  "protocols": {
+    "marinade": {
+      "enabled": true,
+      "name": "Marinade Finance",
+      "type": "liquid_staking",
+      "asset": "SOL",
+      "program_id": "MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD",
+      "msol_mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+      "expected_apy": 0.072,
+      "priority": "high",
+      "audit_status": "audited",
+      "audit_firms": ["Kudelski", "Neodyme"],
+      "tvl_usd": 1200000000,
+      "max_allocation_usd": 30.0
+    },
+    "kamino": {
+      "enabled": true,
+      "name": "Kamino Finance",
+      "type": "lending",
+      "asset": "USDC",
+      "program_id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+      "kusdc_mint": "To be determined",
+      "expected_apy": 0.085,
+      "priority": "high",
+      "audit_status": "audited",
+      "audit_firms": ["OtterSec"],
+      "tvl_usd": 2100000000,
+      "max_allocation_usd": 30.0
+    },
+    "solend": {
+      "enabled": false,
+      "name": "Solend",
+      "type": "lending",
+      "asset": "USDC",
+      "program_id": "So1endDq2YkqhipRh3WViPa8hdiSpxWy6z3Z6tMCpAo",
+      "expected_apy": 0.06,
+      "priority": "medium",
+      "audit_status": "audited",
+      "tvl_usd": 200000000,
+      "max_allocation_usd": 20.0
+    }
+  },
+
+  "deployment_triggers": {
+    "circuit_breaker_active": {
+      "enabled": true,
+      "description": "Deploy when bot hits 2/2 losses",
+      "redis_key": "trader:circuit_breaker",
+      "trigger_value_pattern": "2/",
+      "deploy_percentage": 0.50,
+      "protocol_preference": ["marinade", "kamino"]
+    },
+    "idle_period": {
+      "enabled": true,
+      "description": "Deploy when no positions for extended period",
+      "idle_hours": 6,
+      "deploy_percentage": 0.50,
+      "protocol_preference": ["marinade"]
+    },
+    "low_conviction": {
+      "enabled": true,
+      "description": "Deploy when conviction < threshold",
+      "redis_key": "sol:conviction",
+      "threshold": 0.40,
+      "deploy_percentage": 0.30,
+      "protocol_preference": ["marinade"]
+    },
+    "manual_trigger": {
+      "enabled": true,
+      "description": "Manual deployment via Redis flag",
+      "redis_key": "defi:manual_deploy",
+      "protocol_preference": ["marinade", "kamino"]
+    }
+  },
+
+  "withdrawal_triggers": {
+    "circuit_breaker_cleared": {
+      "enabled": true,
+      "description": "Withdraw when CB back to 0/2 or 0/3",
+      "redis_key": "trader:circuit_breaker",
+      "trigger_value_pattern": "0/"
+    },
+    "high_conviction_signal": {
+      "enabled": true,
+      "description": "Withdraw when strong signal appears",
+      "redis_key": "sol:conviction",
+      "threshold": 0.70
+    },
+    "manual_trigger": {
+      "enabled": true,
+      "description": "Manual withdrawal via Redis flag",
+      "redis_key": "defi:manual_withdraw"
+    },
+    "emergency_exit": {
+      "enabled": true,
+      "description": "Emergency withdrawal on protocol risk",
+      "conditions": [
+        "tvl_drop_30pct_24h",
+        "exploit_detected",
+        "apy_spike_suspicious"
+      ]
+    }
+  },
+
+  "operation_settings": {
+    "check_interval_seconds": 1800,
+    "max_retries": 3,
+    "retry_delay_seconds": 10,
+    "transaction_timeout_seconds": 60,
+    "confirmation_commitment": "confirmed",
+    "use_instant_unstake": true,
+    "instant_unstake_max_slippage_pct": 0.015,
+    "jupiter_swap_enabled": true
+  },
+
+  "monitoring": {
+    "tvl_check_enabled": true,
+    "tvl_drop_alert_threshold_pct": 0.30,
+    "apy_check_enabled": true,
+    "apy_spike_alert_threshold_pct": 2.0,
+    "failed_tx_alert_threshold": 3,
+    "telegram_alerts_enabled": true,
+    "log_level": "INFO"
+  },
+
+  "rpc_endpoints": {
+    "mainnet": "https://api.mainnet-beta.solana.com",
+    "mainnet_fallback": "https://solana-api.projectserum.com",
+    "devnet": "https://api.devnet.solana.com"
+  },
+
+  "experimental": {
+    "auto_compound_rewards": false,
+    "cross_protocol_rebalancing": false,
+    "yield_optimization_enabled": false
+  }
+}
